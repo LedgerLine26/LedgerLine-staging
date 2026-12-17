@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cjlfxqhxfmxwabkrqrzg.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c2d">
+  <meta name="description" content="A personal zero-based budget and transaction dashboard.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LL Staging">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/favicon.png" sizes="32x32"><link rel="icon" href="assets/favicon64.png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="robots" content="noindex, nofollow">
+  <title>LedgerLine Staging — Personal Finance</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" data-page="overview" href="#overview" aria-label="LedgerLine overview">
+        <img src="assets/brand.svg" width="204" alt="LedgerLine"></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-item" data-page="transactions"><span class="nav-icon">⇄</span>Transactions</button>
+        <button class="nav-item" data-page="budget"><span class="nav-icon">◫</span>Budget plan</button>
+        <button class="nav-item" data-page="investments"><span class="nav-icon">↗</span>Investments</button>
+        <button class="nav-item" data-page="accounts"><span class="nav-icon">▤</span>Accounts</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">✦</div>
+          <div class="tip-title">Give every dollar a job.</div>
+          <div class="tip-copy">Your zero-based plan is ready when income and allocations match.</div>
+          <button class="text-button" data-page="budget">Review budget <span>→</span></button>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">AB</div>
+          <div class="profile-copy"><strong>Personal workspace</strong><span>Local demo account</span></div>
+          <span class="profile-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <img class="small-logo" width="36" src="assets/icon-192.png" alt="LedgerLine"><div class="breadcrumb"><span>Personal finances</span><span class="crumb-sep">/</span><strong id="breadcrumbPage">Overview</strong></div>
+        <div class="topbar-actions">
+          <button class="btn" id="authButton" type="button">Sign in / Sync</button>
+          <button class="icon-button" id="exportTop" title="Export data" aria-label="Export data">↓</button>
+          <button class="avatar top-avatar" aria-label="Profile">AB</button>
+        </div>
+      </header>
+
+      <div class="staging-notice" role="note"><strong>STAGING · v2.4</strong><span>Test environment — use synthetic data only.</span></div>
+      <div class="demo-notice" id="demoNotice">
+        <span class="notice-icon">ⓘ</span>
+        <span><strong>Prototype mode.</strong> Guest edits stay on this device. Signed-in edits sync when confirmed. Bank connections are inactive.</span>
+        <button id="dismissNotice" aria-label="Dismiss notice">×</button>
+      </div>
+
+      <section class="page active" id="page-overview"></section>
+      <section class="page" id="page-transactions"></section>
+      <section class="page" id="page-budget"></section>
+      <section class="page" id="page-accounts"></section>
+      <section class="page" id="page-investments"></section>
+      <section class="page" id="page-reports"></section>
+      <footer class="footer"><span>LedgerLine · Personal finance workspace</span><span>v2.4 Staging · Check sync status before switching devices</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-item active" data-page="overview"><span>▦</span>Home</button>
+    <button class="mobile-nav-item" data-page="transactions"><span>⇄</span>Activity</button>
+    <button class="mobile-nav-item" data-page="budget"><span>◫</span>Budget</button>
+    <button class="mobile-nav-item" data-page="investments"><span>↗</span>Invest</button>
+    <button class="mobile-nav-item" data-page="accounts"><span>▤</span>Accounts</button>
+  </nav>
+
+  <div class="modal-root" id="modalRoot" aria-live="polite"></div>
+  <input type="file" id="csvInput" accept=".csv,text/csv" hidden>
+  <input type="file" id="jsonInput" accept=".json,application/json" hidden>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="security.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
